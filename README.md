@@ -6,13 +6,6 @@
 ---
 Sistema inteligente que utiliza **Visão Computacional** e **Deep Learning** para identificar se frutas e vegetais estão frescos ou estragados. Com um Modelo Híbrido que combina a análise clássica de imagem (cor e textura) com redes neurais convolucionais (CNN) treinado em mais de 20.000 imagens.
 
-## Disciplina
-* **Processamento de Imagens 2025.2**
-
-## Integrantes
-* **Maria Helena de Sousa Costa**
-* **Danilo Nava Soares Lima**
-
 ## Como funciona
 
 O projeto utiliza um Modelo desenvolvido no TensorFlow/Keras, o sistema analisa dois caminhos simultâneos:
