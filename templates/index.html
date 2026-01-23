@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisador de Frescor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <header class="header">
+        <h1>FoodFresh</h1>
+    
+    </header>
+
+    <main class="main-card">
+
+        <section class="upload-options">
+            <div class="option-card">
+                <h3>Selecionar imagem</h3>
+                <p>Enviar arquivo do dispositivo</p>
+                <input type="file" id="fileInput" accept="image/*" hidden>
+                <button class="btn btn-primary"
+                        onclick="document.getElementById('fileInput').click()">
+                    Escolher arquivo
+                </button>
+            </div>
+
+            <div class="option-card">
+                <h3>Capturar imagem</h3>
+                <p>Usar câmera do dispositivo</p>
+                <button class="btn btn-secondary" onclick="abrirCamera()">
+                    Abrir câmera
+                </button>
+            </div>
+        </section>
+
+        <!-- Loading -->
+        <section id="loading" class="loading" hidden>
+            <div class="spinner"></div>
+            <p>Processando imagem...</p>
+        </section>
+
+        <!-- Resultado -->
+        <section id="resultSection" class="result" hidden>
+
+            <img id="resultImage" class="result-image" alt="Imagem analisada">
+
+            <div id="statusBadge" class="status-badge">
+                <span id="statusIcon"></span>
+                <span id="statusText"></span>
+            </div>
+
+            <p class="confidence-text">
+                Índice de confiabilidade: <strong><span id="confidenceValue">0</span>%</strong>
+            </p>
+
+            <div class="single-bar-wrapper">
+                <span>Fresco</span>
+
+                <div class="single-bar">
+                    <div id="barFresh" class="bar-fresh"></div>
+                    <div id="barRotten" class="bar-rotten"></div>
+                </div>
+
+                <span>Estragado</span>
+            </div>
+
+            <p id="funnyText" class="neutral-text"></p>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        
+    </footer>
+
+</div>
+
+<!-- Modal câmera -->
+<div id="cameraModal" class="modal">
+    <div class="modal-content">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="canvas" hidden></canvas>
+        <div class="modal-actions">
+            <button class="btn btn-primary" onclick="capturarFoto()">Capturar</button>
+            <button class="btn btn-secondary" onclick="fecharCamera()">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
