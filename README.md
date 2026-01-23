@@ -1,10 +1,17 @@
 # 🍎 Food Fresh - Analisador de Alimentos
-
+[![GitHub](https://img.shields.io/badge/GitHub-Repositório-black?style=for-the-badge&logo=github)](https://github.com/ClaymoreH/FoodFresh)
 [![Kaggle](https://img.shields.io/badge/Kaggle-Notebook_de_Treino-blue?style=for-the-badge&logo=kaggle)](https://www.kaggle.com/code/claymoreh/foodfresh-detection)
 [![Live Demo](https://img.shields.io/badge/Web-Acessar_Projeto_Online-green?style=for-the-badge&logo=flask)](https://foodfresh-jwpz.onrender.com)
 
 ---
 Sistema inteligente que utiliza **Visão Computacional** e **Deep Learning** para identificar se frutas e vegetais estão frescos ou estragados. Com um Modelo Híbrido que combina a análise clássica de imagem (cor e textura) com redes neurais convolucionais (CNN) treinado em mais de 20.000 imagens.
+
+## Disciplina
+* **Processamento de Imagens 2025.2**
+
+## Integrantes
+* **Maria Helena de Sousa Costa**
+* **Danilo Nava Soares Lima**
 
 ## Como funciona
 
@@ -31,18 +38,67 @@ O projeto utiliza um Modelo desenvolvido no TensorFlow/Keras, o sistema analisa 
 
 ## Instalação e Execução
 
-### 1. Clonar o repositório
+### Clonar o Repositório
+
 ```bash
 git clone https://github.com/ClaymoreH/FoodFresh.git
 cd FoodFresh
 ```
 
-### 2. Instalar dependências
+---
+<details>
+<summary><strong>Windows</strong></summary>
+
+### Instalar dependências
+
 ```bash
 pip install -r requirements.txt
 ```
-### 3. Rodar a aplicação
+
+### Executar
+
 ```bash
 python app.py
 ```
-Acesse no navegador em: http://localhost:5000
+
+Acesse: http://localhost:5000
+
+</details>
+
+---
+
+
+<details>
+<summary><strong>Linux</strong></summary>
+
+### Pré-requisitos
+
+```bash
+sudo apt update
+sudo apt install git python3 python3-pip python3-venv -y
+```
+
+### Criar e ativar ambiente virtual
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### Instalar dependências
+
+```bash
+pip install -r requirements.txt
+```
+
+### Executar
+
+```bash
+python app.py
+```
+
+Acesse: http://localhost:5000
+
+</details>
+
+---
