@@ -63,7 +63,7 @@ function mostrarResultado(r) {
     const icon = document.getElementById('statusIcon');
     const text = document.getElementById('statusText');
 
-    // Reset de classes
+    
     badge.classList.remove('badge-fresh', 'badge-rotten');
 
     if (r.classe === 'fresh') {

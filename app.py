@@ -1,5 +1,5 @@
 # ============================================================================
-# app.py - Aplicação Flask Principal (Versão com Auto-Delete)
+# app.py - Aplicação Flask Principal
 # ============================================================================
 
 from flask import Flask, render_template, request, jsonify
@@ -18,14 +18,14 @@ from skimage.feature import graycomatrix, graycoprops, local_binary_pattern
 
 app = Flask(__name__)
 app.config['UPLOAD_FOLDER'] = 'static/uploads'
-app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max
+app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  
 app.config['ALLOWED_EXTENSIONS'] = {'png', 'jpg', 'jpeg'}
 
-# Criar pasta de uploads se não existir
+
 Path(app.config['UPLOAD_FOLDER']).mkdir(parents=True, exist_ok=True)
 
 # ============================================================================
-# CARREGAR MODELO E EXTRATOR (SEU CÓDIGO ORIGINAL MANTIDO)
+# CARREGAR MODELO E EXTRATOR 
 # ============================================================================
 
 class ExtractorFeaturesAvancadas:
@@ -117,9 +117,9 @@ def allowed_file(filename):
 
 def get_frase_divertida(classe, confianca):
     import random
-    if classe == 0: # Fresco
+    if classe == 0: 
         frases = ["Fresquinho que só!", "Tá no ponto!", "Melhor impossível!"] if confianca > 90 else ["Tá fresco, mas coma logo!"]
-    else: # Estragado
+    else: 
         frases = ["Pode jogar fora!", "Tá podre!", "Nem pensar em comer isso!"] if confianca > 90 else ["Melhor evitar, parece ruim."]
     return random.choice(frases)
 
@@ -149,7 +149,7 @@ def processar_imagem(img_path=None, img_array=None):
     }
 
 # ============================================================================
-# ROTAS MODIFICADAS PARA EXCLUIR ARQUIVO
+# ROTAS
 # ============================================================================
 
 @app.route('/')
@@ -168,14 +168,14 @@ def analisar():
         try:
             resultado = processar_imagem(img_path=filepath)
             if resultado:
-                # Transforma a imagem em base64 ANTES de deletar
+                
                 with open(filepath, "rb") as f:
                     encoded_img = base64.b64encode(f.read()).decode('utf-8')
                 resultado['imagem_url'] = f"data:image/jpeg;base64,{encoded_img}"
                 return jsonify(resultado)
         finally:
             if os.path.exists(filepath):
-                os.remove(filepath) # <--- DELETA AQUI
+                os.remove(filepath) 
     return jsonify({'error': 'Erro'}), 400
 
 @app.route('/analisar-camera', methods=['POST'])
@@ -189,8 +189,8 @@ def analisar_camera():
         
         resultado = processar_imagem(img_array=img)
         if resultado:
-            # Na câmera não precisamos deletar arquivo pois nem salvamos no HD
-            # apenas devolvemos o mesmo base64 que recebemos
+            
+           
             resultado['imagem_url'] = data['image']
             return jsonify(resultado)
     except Exception as e:
